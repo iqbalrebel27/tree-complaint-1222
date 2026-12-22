@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Grandma Circling With Her Camera — one-line Christmas tree complaint."""
+"""Mia and Noah Started Unwrapping Me — one-line Christmas tree complaint."""
 import os
 import sys
 
 LINE = (
-    "Aunt Marlene put all 63 ornaments on my front, so this morning "
-    "Grandma is circling with her camera and my back half is about "
-    "to meet the family naked."
+    "I held 87 ornaments and the star while everyone slept, and at "
+    "6:02 Mia and Noah finished their presents and started "
+    "unwrapping me."
 )
 
 
@@ -26,8 +26,9 @@ def output_dirs():
 
 
 def main():
-    # Gate: exactly one line, 1-200 characters.
-    assert "\n" not in LINE and 1 <= len(LINE) <= 200
+    # Gate: exactly one line, 1-200 characters (this line: 130).
+    assert "\n" not in LINE and "\r" not in LINE, "must be one line"
+    assert 1 <= len(LINE) <= 200, "must be 1-200 characters"
     data = (LINE + "\n").encode("utf-8")
     written = 0
     for d in output_dirs():
